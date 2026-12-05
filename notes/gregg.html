@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang=en>
+<head>
+<meta charset=utf-8>
+<title>Stefan Siegert</title>
+<link rel=stylesheet href=/style.css>
+</head>
+<body>
+<h1><a href=/ title="Stefan Siegert">Stefan Siegert</a></h1>
+
+<h2>A searchable online Gregg Shorthand Dictionary</h2>
+
+<p>The <i>Gregg Shorthand Dictionary</i> (Anniversary Edition, 1930) lists the shorthand outlines for about 19,000 words. The scan is available as a PDF, but looking up a word means scrolling through 260 pages. So I made a small website that does the lookup: type a word, and it shows the page where the word appears, with the word highlighted. The outline is printed right after it.
+
+<p><a href=/gregg-shorthand-dictionary/><b>Gregg Shorthand Dictionary online &rarr;</b></a>
+
+<p><a href=/gregg-shorthand-dictionary/#q=zealous><img src=/notes/fig/gregg-search.png alt="Search for 'zealous' showing page 260 of the dictionary with the word highlighted" style="width:100%;border:1px solid #ddd"></a>
+
+<h3>How it works</h3>
+
+<ul>
+<li>Each page of the PDF is rendered to an image and run through <a href=https://github.com/tesseract-ocr/tesseract>Tesseract</a> OCR twice, in two page-segmentation modes, because each mode misses different words where shorthand strokes touch the type.
+<li>The two passes are merged, shorthand strokes that were misread as letters are filtered out, and the result is cross-checked against the OCR text layer already in the scan.
+<li>The word index (about 17,500 words with page numbers and bounding boxes) is a single JSON file, and the search page is plain HTML and JavaScript hosted on GitHub Pages.
+<li>OCR misses some entries. If a search finds nothing, the site shows the page where the word would fall alphabetically and outlines the two neighbouring words.
+</ul>
+
+<p>Code and data: <a href=https://github.com/sieste/gregg-shorthand-dictionary>github.com/sieste/gregg-shorthand-dictionary</a>. The scan comes from <a href=https://greggshorthand.github.io/>greggshorthand.github.io</a>, which hosts many more Gregg Shorthand books. The book was published in 1930 and is in the public domain in the US since 2026.
+
+</body>
+</html>
